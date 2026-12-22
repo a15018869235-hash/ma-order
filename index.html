@@ -3,51 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fffefa">
-<meta name="description" content="碼上有單數位整合，提供智慧餐飲點餐、運動課程管理、賽事計時實況、業務無紙化與企業客製化數位整合。">
-<title>碼上有單數位整合｜讓數位走進現場</title>
+<meta name="theme-color" content="#f6faf8">
+<meta name="description" content="碼上有單數位整合：專為攤販、餐車與小吃店規劃 QR 掃碼點餐、離線買斷與線上訂閱方案，並提供運動課程、賽事、業務及客製整合服務。">
+<title>碼上有單｜QR 掃碼點餐、現場數位整合</title>
 <link rel="icon" href="ma-order-favicon.png" type="image/png"><link rel="stylesheet" href="style.css">
 <script src="site.js" defer></script>
 <!-- Facebook Pixel Code -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '1463723475883354'); fbq('track', 'PageView');</script>
 <!-- End Facebook Pixel Code -->
+
+<style>
+.home{--page:#f7faf8;--navy:#092f38;--ink:#173a3f;--muted:#486267;--teal:#00695e;--orange:#b63720;--border:#d8e6df;background:#f7faf8;color:var(--ink)}
+.home .header{background:#fffffffa;backdrop-filter:blur(10px)}
+.home .header-inner{min-height:76px}.home .header nav a{font-weight:750}.home .nav-contact{background:#00695e;color:#fff;border:0}.home .nav-contact:hover{color:#fff;background:#004e46}
+.home .wrap{width:min(1160px,calc(100% - 56px))}
+.home .hero{background:radial-gradient(ellipse at 100% 10%,#d0f2e4 0,transparent 53%),linear-gradient(120deg,#fffdf8,#f1faf5);border-bottom:0}
+.home .hero-grid{min-height:540px;gap:clamp(1.8rem,4vw,4rem);padding-block:clamp(3rem,6vw,6rem)}
+.home h1{font-size:clamp(2.35rem,4.8vw,4.65rem);letter-spacing:-.055em;line-height:1.13}
+.home h1 em{color:var(--teal)}.home h2{letter-spacing:-.035em;line-height:1.2}.home .lead{max-width:36rem}
+.home .eyebrow{font-size:.77rem;letter-spacing:.16em}
+.home .hero-visual{min-height:390px;border:0;border-radius:1.5rem;box-shadow:0 24px 54px #0b4f4526}
+.home .hero-label{background:#0b3537ef;border:0}
+.home .btn{border-radius:.7rem;padding:.72rem 1.12rem;font-weight:780;gap:.4rem}
+.home .outline{border-color:#7aaba1}
+.home .chips{display:flex;list-style:none;flex-wrap:wrap;gap:.45rem;padding:0;margin:1.4rem 0 0}.home .chips li{font-size:.84rem;font-weight:700;border:1px solid #c3dcd2;color:#265752;background:#fff9;border-radius:99px;padding:.28rem .72rem;line-height:1.45}
+.home .strip{background:#123f40;color:#fff}.home .strip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:1.3rem 0;gap:1rem}.home .strip-grid div{padding:.1rem .85rem;border-left:2px solid #80cfc2}.home .strip strong{display:block;font-size:1.03rem}.home .strip small{color:#d6e7df;font-size:.85rem}
+.home .section{padding-block:clamp(3rem,5.8vw,5.5rem)}
+.home .section-head{max-width:48rem;margin-bottom:1.7rem}.home .section-head p:last-child{color:var(--muted);margin:0}.home .section-head h2{margin-bottom:.7rem}
+.home .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:stretch}
+.home .plan{min-width:0;display:flex;flex-direction:column;background:white;border:1px solid var(--border);border-radius:1.1rem;padding:clamp(1.25rem,2.6vw,2rem);box-shadow:0 8px 25px #233a3408}
+.home .plan.featured{border:2px solid #258d78;background:linear-gradient(155deg,#f1fcf5,#fff 56%);padding:calc(clamp(1.25rem,2.6vw,2rem) - 1px)}
+.home .plan h3{font-size:1.48rem;line-height:1.25;margin:.4rem 0}.home .plan .tag{align-self:flex-start}
+.home .plan .price{color:#113f3b;font-size:clamp(1.4rem,2.7vw,2.1rem);font-weight:850;line-height:1.25;margin:.7rem 0 .3rem}.home .price small{font-size:.82rem;font-weight:700;color:var(--muted)}.home .plan .subprice{font-size:.91rem;margin-bottom:1.1rem;color:var(--muted)}
+.home .checklist{list-style:none;padding:0;margin:0 0 1.4rem}.home .checklist li{position:relative;padding:.37rem 0 .37rem 1.4rem;line-height:1.45}.home .checklist li:before{content:"✓";position:absolute;left:0;color:#087763;font-weight:900}
+.home .plan .btn{margin-top:auto;align-self:stretch}.home .tag{border-radius:99px;font-size:.76rem;padding:.22rem .67rem;margin:0 0 .6rem}
+.home .tag.live{background:#dff6ed;color:#125e4c;border-color:#a7dbca}.home .tag.planned{background:#fff4df;color:#7e4a09;border-color:#e8c78f}.home .tag.prototype{background:#edf3f6;border-color:#cbdce3;color:#345565}
+.home .install-band{margin-top:1.25rem;background:#e4f3ed;border:1px solid #c5e3d6;display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;border-radius:1.05rem;padding:1.3rem 1.5rem}.home .install-band p{margin:0;color:var(--muted)}.home .install-band h3{margin:0 0 .35rem}
+.home .features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.8rem}
+.home .features article{padding:1.15rem 0;border-top:1px solid #bbd2c8}.home .features h3{font-size:1.12rem;margin-bottom:.35rem}.home .features p{font-size:.94rem;margin:0}
+.home .stepnum{display:inline-grid;place-items:center;background:#dcefe7;color:#1a6156;width:2.1rem;height:2.1rem;border-radius:.65rem;font-size:.9rem;font-weight:850;margin-bottom:.75rem}
+.home .product-band{background:#eef7f2;border-block:1px solid #dbeae3}
+.home .business-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.home .business-grid article{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--border);border-radius:1rem;padding:1.35rem;min-height:13rem}
+.home .business-grid h3{font-size:1.24rem}.home .business-grid p{margin:0 0 1.2rem;font-size:.95rem}.home .business-grid .tag{align-self:flex-start}.home .business-grid a{margin-top:auto;font-weight:750}
+.home .cases{grid-template-columns:repeat(3,minmax(0,1fr))}.home .cases article{border-radius:1rem}.home .cases .case-et{grid-column:span 2;background:#0d4845;color:white;border-color:#0d4845}.home .case-et h3{font-size:1.58rem}.home .case-et p{color:#d9eee5}
+.home .operations article{border-radius:1rem}.home .contact{background:#e9f5ef;border-top:1px solid #cfe5da}
+.home .contact form{background:#fff;border:1px solid var(--border);border-radius:1rem;padding:1.35rem}.home .line-contact{border-radius:1rem}
+.home footer{background:#10383c}.home .foot{flex-wrap:wrap;padding-block:.8rem}.home .foot a{text-decoration:none}
+@media(max-width:940px){.home .hero-grid{min-height:0}.home .hero-visual{min-height:310px}.home .plans,.home .business-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home .plans .plan:last-child{grid-column:auto}.home .header-inner{min-height:68px}.home .cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.home .wrap{width:calc(100% - 32px)}.home .hero-grid{padding-block:2.5rem 1.6rem;gap:1.7rem}.home .hero-visual{min-height:260px;border-radius:1.1rem}.home .hero .actions .btn{flex:1 1 9rem}.home .strip-grid{grid-template-columns:1fr;gap:.8rem}.home .strip-grid div{padding-left:.9rem}.home .plans,.home .business-grid,.home .cases,.home .features{grid-template-columns:1fr}.home .cases .case-et{grid-column:auto}.home .install-band{padding:1rem}.home .business-grid article{min-height:0}.home .contact form{padding:1rem}.home .header-inner{min-height:62px}.home .foot{gap:.75rem}}
+@media(prefers-reduced-motion:no-preference){.home .btn{transition:background .16s,color .16s,box-shadow .16s}.home .btn:hover{box-shadow:0 4px 14px #18393424}}
+</style>
 </head>
-<body>
+<body class="home">
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1463723475883354&amp;ev=PageView&amp;noscript=1"></noscript>
 <a class="skip" href="#main">跳至主要內容</a>
 <header class="header"><div class="wrap header-inner">
 <a class="brand" href="./"><img class="mark" src="ma-order-wordmark.png" alt="碼上有單數位整合"></a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav" hidden>選單</button>
-<nav id="nav" aria-label="主要導覽">
-<a href="#products">產品</a><a href="#cases">案例</a><a href="demo.html">獨立展示</a><a href="#pricing">收費洽詢</a><a href="#hardware">硬體</a><a href="#partners">合作</a><a href="#guide">教學</a><a class="nav-contact" href="#contact">聯絡我們</a>
-</nav></div></header>
+<nav id="nav" aria-label="主要導覽"><a href="#pricing">點餐方案</a><a href="#products">產品服務</a><a href="#cases">導入案例</a><a href="demo.html">線上體驗</a><a class="nav-contact" href="#contact">聯絡我們</a></nav></div></header>
 <main id="main">
 <section class="hero"><div class="wrap hero-grid"><div class="intro">
-<p class="eyebrow">智慧商務 <span>／</span> 現場數位化</p>
-<h1>讓數位走進現場，<br><em>讓效率創造價值。</em></h1>
-<p class="lead">從餐車、餐廳與外帶店，到運動教學、賽事和外勤團隊，讓現場工作有更順手的數位工具。</p>
-<div class="actions"><a class="btn primary" href="#products">探索產品與服務</a><a class="btn outline" href="demo.html">開啟獨立展示</a></div>
-</div><div class="hero-visual"><img src="hero.jpg" alt="" fetchpriority="high"><div class="hero-label"><span></span> AI 現場情境示意</div></div></div></section>
-<section id="products" class="section wrap">
-<p class="eyebrow">產品與服務</p><h2>五大事業線</h2>
-<div class="products">
-<article class="feature"><div><h3>智慧餐飲點餐</h3><p>用手機掃碼開啟菜單，從桌邊點餐到餐車叫號，依現場出餐流程規劃。</p><ul class="modes"><li><strong>餐車</strong>掃碼、取餐號碼與出餐</li><li><strong>餐廳</strong>桌號、桌邊點餐與結帳</li><li><strong>外帶</strong>預購與取餐流程規劃</li></ul></div><a class="btn primary" href="demo.html#ordering">體驗模擬點餐</a>
-</article>
-<article><h3>WR 馭野騎乘學院與運動課程管理</h3><p>WR 已有學院網站。課程報名、教練預約、學員名冊與上課紀錄等管理功能另行規劃。</p><a href="demo.html#academy">看模擬課程流程</a></article>
-<article><h3>比賽計時實況</h3><p>規劃電子報到、分段計時、即時排名與大螢幕成績。實際設備與計時精度待場測。</p><a href="demo.html#timing">看模擬排行榜</a></article>
-<article><h3>現場業務銷售電子無紙化</h3><p>規劃電子型錄、現場報價、訂單與簽核，讓業務拜訪和展場銷售有一致的作業流程。</p><a href="demo.html#sales">體驗模擬報價</a></article>
-<article><span class="tag">依專案評估</span><h3>企業客製化數位整合</h3><p>依實際需求評估官網、行動應用、雲端資料、AI 工作流程及硬體串接。</p><a href="#contact">整理專案需求</a></article>
-</div></section>
-<section class="band" id="cases"><div class="section wrap">
-<p class="eyebrow">專案案例</p><h2>既有專案</h2>
+<p class="eyebrow">碼上有單 MSUDDG <span>／</span> 智慧餐飲・現場數位化</p>
+<h1>讓點餐更簡單，<br><em>讓出餐更從容。</em></h1>
+<p class="lead">為餐車、夜市攤商、小吃店與餐廳打造的 QR 掃碼點餐方案。從客人自行選餐，到櫃檯接單、廚房出餐與取餐叫號，按現場需求規劃，不必為了數位轉型就整套換設備。</p>
+<div class="actions"><a class="btn primary" href="demo.html#ordering">立即體驗模擬點餐 <span aria-hidden="true">↗</span></a><a class="btn outline" href="#pricing">比較點餐方案</a></div>
+<ul class="chips" aria-label="產品重點"><li>掃碼點餐・顧客免裝 App</li><li>既有設備評估</li><li>在地導入與支援</li></ul>
+</div><div class="hero-visual"><img src="hero.jpg" alt="餐飲服務與數位點餐情境示意" fetchpriority="high"><div class="hero-label"><span></span> AI 現場情境示意</div></div></div></section>
+<div class="strip"><div class="wrap strip-grid">
+<div><strong>01 客人掃碼</strong><small>手機開啟菜單，自己選餐與加料</small></div><div><strong>02 櫃檯接單</strong><small>核對品項與付款，掌握每筆訂單</small></div><div><strong>03 廚房出餐</strong><small>依店型安排出單、叫號與取餐</small></div>
+</div></div>
+<section class="section wrap" id="pricing"><div class="section-head">
+<p class="eyebrow">餐飲點餐方案</p><h2>選擇適合你店裡的營運方式</h2><p>從一個攤位開始，到需要雲端接單的店家；依現有設備、網路環境與現場人力選擇。以下將開發中方案與現有可洽詢服務清楚區分。</p></div>
+<div class="plans">
+<article class="plan"><span class="tag prototype">買斷版・測試與導入評估</span><h3>離線買斷版</h3><p class="price">一次購買</p><p class="subprice">軟體與硬體配置依需求報價</p><ul class="checklist"><li>店內區網 QR 點餐</li><li>既有 Android 設備與出單機評估</li><li>適合重視店內獨立運作的店家</li><li>安裝、相容性及實際出單須確認</li></ul><a class="btn outline" href="#contact">洽詢買斷方案</a></article>
+<article class="plan featured"><span class="tag planned">自助安裝・開發規劃中</span><h3>線上自助版</h3><p class="price">NT$399 <small>／月</small></p><p class="subprice">規劃年繳 NT$3,000・官網版免費試用 2 個月</p><ul class="checklist"><li>引導開店、菜單與店家帳號設定</li><li>專屬 QR 點餐、線上接單</li><li>收款確認、出餐與叫號流程</li><li>試用期限提醒、線上續約</li></ul><a class="btn primary" href="#contact">洽詢試用與開通</a></article>
+<article class="plan"><span class="tag planned">Google Play・上架規劃中</span><h3>Play 商店自助版</h3><p class="price">7 天 <small>免費試用規劃</small></p><p class="subprice">規劃由 Google Play 訂閱，尚未上架</p><ul class="checklist"><li>商店下載、版本更新</li><li>逐步引導完成店家設定</li><li>試用到期提示與訂閱管理</li><li>正式上架與收費以公告為準</li></ul><a class="btn outline" href="#contact">洽詢上架資訊</a></article>
+</div>
+<div class="install-band"><div><h3>需要人到店協助？</h3><p>提供到店客製服務：流程訪談、餐點建置、設備評估、出單測試及操作教學，建置費依專案報價。</p></div><a class="btn outline" href="#contact">洽詢現場導入</a></div>
+<div class="features">
+<article><span class="stepnum">01</span><h3>攤販與餐車</h3><p>選餐、加料、外帶取號，減少口頭記單與重複確認。</p></article>
+<article><span class="stepnum">02</span><h3>小吃店與餐廳</h3><p>桌號、內用與外帶、櫃檯收款及廚房出單，依實際流程配置。</p></article>
+<article><span class="stepnum">03</span><h3>付款與設備</h3><p>規劃現金及店家既有 LINE Pay QR 收款流程；USB、自動列印仍依設備相容性評估，款項由店家收取。</p></article>
+</div>
+<p class="note">方案價金及試用期間為目前規劃，正式上線與適用設備以公告及洽詢確認為準。模擬展示不會產生真實訂單或付款。</p>
+</section>
+<section class="product-band" id="products"><div class="section wrap"><div class="section-head"><p class="eyebrow">產品與服務</p><h2>不只餐飲，讓現場工作更順手</h2><p>以現場需求為起點，持續發展智慧餐飲、運動、賽事與業務數位工具。</p></div>
+<div class="business-grid">
+<article><span class="tag live">核心產品・洽詢導入</span><h3>智慧餐飲 QR 點餐</h3><p>菜單、櫃台、廚房、預購與取餐流程；提供買斷、自助及客製導入方向。</p><a href="demo.html#ordering">體驗模擬點餐 →</a></article>
+<article><span class="tag prototype">既有專案・持續開發</span><h3>AI 客戶搜尋與業務管理</h3><p>潛在客戶蒐集、客戶名冊、業務追蹤，逐步整合智慧開發工具。</p><a href="#contact">洽詢 CRM →</a></article>
+<article><span class="tag prototype">既有學院網站</span><h3>WR 馭野騎乘學院</h3><p>運動課程介紹、報名與教學管理；課程與教練管理功能持續規劃。</p><a href="demo.html#academy">看模擬課程流程 →</a></article>
+<article><span class="tag planned">開發規劃</span><h3>比賽計時實況</h3><p>電子報到、分段計時、即時排名與大螢幕成績，實際計時設備與精度待測。</p><a href="demo.html#timing">看模擬排行榜 →</a></article>
+<article><span class="tag planned">開發規劃</span><h3>現場業務銷售無紙化</h3><p>電子型錄、現場報價、訂單與簽核，讓拜訪、展場銷售更順手。</p><a href="demo.html#sales">體驗模擬報價 →</a></article>
+<article><span class="tag prototype">依專案評估</span><h3>企業客製化數位整合</h3><p>網站、行動應用、雲端資料、AI 工作流程與硬體串接。</p><a href="#contact">整理專案需求 →</a></article>
+</div></div></section>
+<section id="cases" class="section wrap"><div class="section-head"><p class="eyebrow">案例與開發專案</p><h2>從真實的餐飲現場出發</h2><p>現場導入案例與開發展示分開呈現，讓店家清楚了解目前進度。</p></div>
 <div class="cases">
-<article><span class="tag done">現場使用順暢</span><h3>湯達人</h3><p>桌邊點餐。以桌號區分用餐位置，讓每桌開啟相應的點餐流程。</p></article>
-<article><span class="tag done">現場使用順暢</span><h3>湯達人餐車版</h3><p>餐車 QR 點餐。面向攤車現場，以掃碼和取餐流程支援出餐。</p></article>
-<article><span class="tag done">現場使用順暢</span><h3>碗粿張</h3><p>古早味小吃的品牌菜單與 QR 點餐介面。</p></article><article><span class="tag done">會員報名系統繳費</span><h3>WR 馭野騎乘學院</h3><p>學院網站已有分級課程介紹、行前準備與騎乘技能樹。</p></article>
-</div><p class="note">案例描述以已核對的專案原始碼為準。公開操作體驗請使用官網獨立展示。</p>
-</div></section>
+<article class="case-et"><span class="tag live">實際導入案例</span><h3>ET 煙燻鹽水雞東海店</h3><p>東海商圈的餐飲點餐應用。以多樣配料、客製選餐及外帶取餐為出發點，協助店家建構掃碼點餐流程。</p></article>
+<article><span class="tag prototype">專案展示</span><h3>炸職人 大甲店</h3><p>外帶接單、口味選擇、預購及取餐叫號的導入專案。</p></article>
+<article><span class="tag prototype">專案展示</span><h3>湯達人</h3><p>桌邊 QR 點餐，以及餐車版取號出餐流程。</p></article>
+<article><span class="tag prototype">專案展示</span><h3>碗粿張</h3><p>古早味小吃的品牌菜單及點餐介面。</p></article>
+<article><span class="tag prototype">既有網站</span><h3>WR 馭野騎乘學院</h3><p>分級課程介紹、行前準備與騎乘技能樹。</p></article>
+</div><p class="note">案例為導入與開發展示，並非全部店家目前均在正式營運使用。</p></section>
 <section class="section wrap operations" aria-label="方案與導入">
-<article id="pricing"><p class="eyebrow">收費洽詢</p><h2>依規模與需求報價</h2><p>正式售價待公布。估價時可提供據點、使用人數、必要功能與硬體需求。</p><ul><li>餐飲系統：門市數、點餐模式和出單需求</li><li>課程與賽事：場次、人數和現場設備</li><li>業務與整合：帳號數、資料移轉和串接範圍</li></ul><a href="#contact">準備洽詢資料</a></article>
+<article id="guide-start"><p class="eyebrow">導入流程</p><h2>從需求到實際出單</h2><ul><li>選擇店型與服務方案</li><li>準備菜單、既有設備與網路環境</li><li>確認點餐、收款、出餐及操作流程</li></ul><a href="#contact">準備洽詢資料</a></article>
 <article id="hardware"><p class="eyebrow">硬體整合</p><h2>盤點現場設備</h2><p>可先提供既有設備型號、作業系統與連線方式，以評估相容性。</p><ul><li>餐飲：POS、平板、熱感應出單機</li><li>賽事：RFID、光電感測器與顯示設備</li><li>環境：電源、網路與離線作業需求</li></ul><p class="note">支援型號與現場配置依專案確認。</p></article>
 <article id="partners"><p class="eyebrow">合作</p><h2>共同導入數位工具</h2><p>歡迎設備商、活動主辦方與通路夥伴提出合作方向。洽談時可附上服務區域、客群與預計分工。</p><a href="#contact">準備合作摘要</a></article>
 <article id="guide"><p class="eyebrow">操作教學</p><h2>第一次使用展示</h2>
@@ -56,24 +115,14 @@
 <details><summary>如何準備導入？</summary><p>先記錄現場作業步驟、設備型號與常見例外，再列出希望優先改善的環節。</p></details></article>
 </section>
 <section class="contact band" id="contact"><div class="section wrap contact-grid">
-<div><p class="eyebrow">聯絡與洽詢</p><h2>從你的現場需求開始</h2><div class="line-contact">
+<div><p class="eyebrow">聯絡與洽詢</p><h2>讓我們一起規劃你的店</h2><div class="line-contact">
 <img src="line-friend-qr.png" width="144" height="144" alt="LINE 好友 QR Code，帳號 @636bvgsv">
-<div><h3>LINE 聯絡</h3><p>掃描 QR Code 或直接開啟 LINE，洽詢產品、報價與合作。</p><a class="btn line-button" href="https://line.me/R/ti/p/%40636bvgsv">加入 LINE 好友</a></div>
+<div><h3>LINE 聯絡</h3><p>掃描 QR Code 或直接開啟 LINE，洽詢產品、預約展示、設備評估與合作。</p><a class="btn line-button" href="https://line.me/R/ti/p/%40636bvgsv">加入 LINE 好友</a></div>
 </div>
 <p class="note">也可以先下載需求摘要，留存供洽詢使用。填寫內容只在此瀏覽器處理。</p></div>
-<form id="brief"><noscript><p>下載需求摘要需要啟用 JavaScript。</p></noscript><label for="topic">洽詢主題</label><select id="topic"><option>智慧餐飲點餐</option><option>WR 與運動課程管理</option><option>比賽計時實況</option><option>現場業務無紙化</option><option>企業客製化整合</option><option>硬體與合作</option></select><label for="needs">需求簡述</label><textarea id="needs" rows="4" maxlength="1200" required placeholder="例如使用場景、規模、現有設備與希望改善的工作流程"></textarea><button class="btn primary" type="submit">下載需求摘要</button><p id="brief-status" class="note" role="status"></p></form>
+<form id="brief"><noscript><p>下載需求摘要需要啟用 JavaScript。</p></noscript><label for="topic">洽詢主題</label><select id="topic"><option>智慧餐飲點餐（一般洽詢）</option><option>離線買斷版</option><option>線上自助版試用</option><option>Play 商店自助版</option><option>到店客製與設備安裝</option><option>AI 客戶搜尋與業務管理</option><option>WR 與運動課程管理</option><option>比賽計時實況</option><option>現場業務無紙化</option><option>企業客製化整合</option><option>硬體與合作</option></select><label for="needs">需求簡述</label><textarea id="needs" rows="4" maxlength="1200" required placeholder="例如使用場景、規模、現有設備與希望改善的工作流程"></textarea><button class="btn primary" type="submit">下載需求摘要</button><p id="brief-status" class="note" role="status"></p></form>
 </div></section>
 </main>
-<footer><div class="wrap foot"><a href="https://a15018869235-hash.github.io/mashang-crm/" aria-label="碼上有單數位整合 AI業務管理系統">碼上有單數位整合</a><a href="#main">回頁首</a></div></footer>
+<footer><div class="wrap foot"><span>碼上有單數位整合 · MSUDDG</span><a href="https://a15018869235-hash.github.io/mashang-crm/" aria-label="碼上有單 AI 業務管理系統">AI 業務管理入口</a><a href="#main">回頁首</a></div></footer>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
