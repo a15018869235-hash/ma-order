@@ -83,7 +83,7 @@ async function answer(raw,forced){
   try{
    const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),3200);
    const response=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topics:ids}),signal:controller.signal,credentials:'omit',cache:'no-store'});
-   clearTimeout(timer);if(response.ok){const data=await response.json();if(data.source==='ai'&&ids.includes(data.topic)){replies=[data.topic];tag='AI 主題判斷 · 官方 FAQ'}}
+   clearTimeout(timer);if(response.ok){const data=await response.json();if(data.source==='ai'&&ids.includes(data.topic)){replies=[data.topic,...ids.filter(id=>id!==data.topic)];tag='AI 主題判斷 · 官方 FAQ'}}
   }catch{}finally{wait.remove();busy=false;send.disabled=false;for(const b of quick.querySelectorAll('button'))b.disabled=false;}
  }
  for(const id of replies){const entry=KB[id]||KB.human;add(entry.text,'bot',entry.links,tag||'碼上有單官方 FAQ')}
