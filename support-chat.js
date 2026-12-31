@@ -2,17 +2,17 @@
 'use strict';
 if (document.getElementById('msuddg-support-widget')) return;
 const API='https://msuddg-web-support.a15018869235.workers.dev/classify';
-const LINKS={home:'https://msuddg.com/',price:'https://msuddg.com/#pricing',download:'https://msuddg.com/download.html',demo:'https://msuddg.com/demo.html#ordering',contact:'https://msuddg.com/#contact',line:'https://line.me/R/ti/p/%40636bvgsv',mail:'mailto:service@msuddg.com'};
+const LINKS={home:'https://msuddg.com/',price:'https://msuddg.com/#pricing',download:'https://msuddg.com/download.html',demo:'https://murco007.github.io/zhazhiren-qrcode/',contact:'https://msuddg.com/#contact',line:'https://line.me/R/ti/p/%40636bvgsv',mail:'mailto:service@msuddg.com'};
 const link=(name,label)=>({href:LINKS[name],label});
 const KB=Object.freeze({
  price:{name:'費用方案',text:'官網雲端自助版：月繳 NT$399、年繳 NT$3,199。年繳比月繳 12 個月省 NT$1,589。離線買斷版依軟體與設備配置報價。',links:[link('price','查看方案'),link('line','洽詢買斷')]},
  trial:{name:'免費試用',text:'官網雲端自助版成功開通起免費試用 2 個月，試用期滿不會自動扣款。下載店家 Android APP 後，依圖文教學自行開通。',links:[link('download','免費試用與教學')]},
  install:{name:'安裝與下載',text:'店家可下載官網 Android 雲端自助版，依教學完成授權、店主帳密與餐點設定。既有店家換機可使用原 QR 點餐網址恢復登入；原本資料不需重新建立。',links:[link('download','下載與開通教學'),link('line','安裝協助')]},
- features:{name:'點餐功能',text:'提供 QR 點餐、電話預購、櫃台接單結帳、現金找零、廚房出單、取餐叫號、營業報表及店家自訂。刷卡與行動支付目前可人工記錄。',links:[link('demo','體驗模擬點餐'),link('home','產品介紹')]},
- guest:{name:'顧客手機點餐',text:'顧客不必下載 APP，手機掃描店家 QR Code 就可以開啟點餐頁。Android 與 iPhone 顧客都可使用支援的瀏覽器；店家端依方案開通。',links:[link('demo','體驗顧客點餐')]},
+ features:{name:'點餐功能',text:'提供 QR 點餐、電話預購、櫃台接單結帳、現金找零、廚房出單、取餐叫號、營業報表及店家自訂。刷卡與行動支付目前可人工記錄。下方為炸職人大甲店測試站，尚未正式使用，請勿付款或填寫真實個資。',links:[link('demo','炸職人大甲店測試點餐'),link('home','產品介紹')]},
+ guest:{name:'顧客手機點餐',text:'顧客不必下載 APP，手機掃描店家 QR Code 就可以開啟點餐頁。Android 與 iPhone 顧客都可使用支援的瀏覽器；店家端依方案開通。下方測試站尚未正式使用，請勿付款或填寫真實個資。',links:[link('demo','炸職人大甲店測試點餐')]},
  offline:{name:'離線買斷版',text:'離線買斷版可在店內區網提供 QR 點餐、接單及結帳，適合不希望依賴雲端的店家。軟體／硬體配置、外網擴充及列印需依需求評估。',links:[link('price','比較方案'),link('line','洽詢買斷')]},
  printer:{name:'設備與印表機',text:'可依設備評估印表機與主機整合。請提供設備型號、Android／Windows 版本及 USB 或網路連接方式，才能確認相容性。',links:[link('line','設備相容性洽詢')]},
- business:{name:'適用店家與客製',text:'適合餐車、夜市攤販、小吃店及餐廳。可以自行開通，也可洽詢專人導入餐點與相關服務。若有特別的流程或設備需求，請先預約展示或設備評估。',links:[link('demo','線上展示'),link('contact','洽詢需求'),link('line','聯絡專人')]},
+ business:{name:'適用店家與客製',text:'適合餐車、夜市攤販、小吃店及餐廳。可以自行開通，也可洽詢專人導入餐點與相關服務。若有特別的流程或設備需求，請先預約展示或設備評估。下方測試站尚未正式使用，請勿付款或填寫真實個資。',links:[link('demo','炸職人大甲店測試點餐'),link('contact','洽詢需求'),link('line','聯絡專人')]},
  optical:{name:'眼鏡配戴管理',text:'眼鏡售後管理包含顧客會員、驗光紀錄、電子配鏡履歷、配戴追蹤、售後服務及電子保固卡。歡迎洽詢功能展示；系統不代替專業驗光診斷。',links:[link('contact','預約配鏡系統展示')]},
  play:{name:'Play 商店版',text:'官網 Android APK 可直接下載；Google Play 版的上架與訂閱資訊請洽客服，請勿將官網版兩個月試用與商店版方案混淆。',links:[link('download','官網下載'),link('line','詢問商店版')]},
  other:{name:'其他服務',text:'碼上有單另提供 AI 客戶搜尋與業務管理、運動課程、比賽計時、現場業務無紙化與客製整合。若要了解特定產品或價格，請預約功能展示。',links:[link('home','各項服務'),link('contact','預約展示')]},
